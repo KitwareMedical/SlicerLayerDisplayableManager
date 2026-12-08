@@ -30,12 +30,12 @@ set(${KIT}_SRCS
   vtkMRMLLayerDMPipelineCallbackCreator.cxx
   vtkMRMLLayerDMPipelineCallbackCreator.h
   vtkMRMLLayerDMPipelineCreateHelper.h
-  vtkMRMLLayerDMPipelineCreatorI.cxx
-  vtkMRMLLayerDMPipelineCreatorI.h
+  vtkMRMLLayerDMPipelineCreator.cxx
+  vtkMRMLLayerDMPipelineCreator.h
   vtkMRMLLayerDMPipelineFactory.cxx
   vtkMRMLLayerDMPipelineFactory.h
-  vtkMRMLLayerDMPipelineI.cxx
-  vtkMRMLLayerDMPipelineI.h
+  vtkMRMLLayerDMPipeline.cxx
+  vtkMRMLLayerDMPipeline.h
   vtkMRMLLayerDMPipelineManager.cxx
   vtkMRMLLayerDMPipelineManager.h
   vtkMRMLLayerDisplayableManager.h

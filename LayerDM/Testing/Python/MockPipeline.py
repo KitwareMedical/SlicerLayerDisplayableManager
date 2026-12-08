@@ -49,7 +49,8 @@ class MockPipeline(vtkMRMLLayerDMScriptedPipeline):
         self.mockSetViewNode = MagicMock()
         self.mockSetScene = MagicMock()
         self.mockSetPipelineManager = MagicMock()
-        self.mockUpdatePipeline = MagicMock()
+        self.mockSetRenderers = MagicMock()
+        self.mockUpdateFromMRML = MagicMock()
 
     def CanProcessInteractionEvent(self, eventData: vtkMRMLInteractionEventData) -> Tuple[bool, float]:
         return self.mockCanProcess(eventData)
@@ -112,5 +113,5 @@ class MockPipeline(vtkMRMLLayerDMScriptedPipeline):
     def SetRenderers(self, renderers: List[vtkRenderer]) -> None:
         self.mockSetRenderers(renderers)
 
-    def UpdatePipeline(self) -> None:
-        self.mockUpdatePipeline()
+    def UpdateFromMRML(self) -> None:
+        self.mockUpdateFromMRML()

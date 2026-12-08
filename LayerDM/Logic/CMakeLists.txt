@@ -4,17 +4,6 @@ set(KIT ${PROJECT_NAME})
 set(${KIT}_EXPORT_DIRECTIVE "VTK_SLICER_${MODULE_NAME_UPPER}_MODULE_LOGIC_EXPORT")
 set(${KIT}_INCLUDE_DIRECTORIES)
 
-set(LayerDM_VERSION_MAJOR 1)
-set(LayerDM_VERSION_MINOR 1)
-set(LayerDM_VERSION_PATCH 0)
-set(LayerDM_VERSION "${LayerDM_VERSION_MAJOR}.${LayerDM_VERSION_MINOR}.${LayerDM_VERSION_PATCH}")
-
-configure_file(
-  ${CMAKE_CURRENT_SOURCE_DIR}/vtkSlicerLayerDMVersion.h.in
-  ${CMAKE_CURRENT_BINARY_DIR}/vtkSlicerLayerDMVersion.h
-  @ONLY
-)
-
 set(${KIT}_SRCS
   vtkSlicer${MODULE_NAME}Logic.cxx
   vtkSlicer${MODULE_NAME}Logic.h
