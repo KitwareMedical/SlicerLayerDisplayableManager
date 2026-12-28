@@ -237,13 +237,26 @@ int vtkMRMLLayerDMWidgetEventTranslationNode::GetNumberOfTranslations() const
 }
 
 //-----------------------------------------------------------------------------
-vtkObjectBase* vtkMRMLLayerDMWidgetEventTranslationNode::CreateTestEventData(unsigned long eventType, int modifier, int repeatCount, const std::string& keySym)
+vtkObjectBase* vtkMRMLLayerDMWidgetEventTranslationNode::CreateTestEventData(unsigned long eventType,
+                                                                             int modifier,
+                                                                             int repeatCount,
+                                                                             const std::string& keySym,
+                                                                             const double worldPosition[3],
+                                                                             const int displayPosition[2])
 {
   auto eventData = vtkMRMLInteractionEventData::New();
   eventData->SetType(eventType);
   eventData->SetModifiers(modifier);
   eventData->SetKeyRepeatCount(repeatCount);
   eventData->SetKeySym(keySym);
+  if (worldPosition)
+  {
+    eventData->SetWorldPosition(worldPosition);
+  }
+  if (displayPosition)
+  {
+    eventData->SetDisplayPosition(displayPosition);
+  }
   return eventData;
 }
 

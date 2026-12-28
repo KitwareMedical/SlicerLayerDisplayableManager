@@ -125,7 +125,12 @@ public:
   int GetNumberOfTranslations() const;
 
   /// For testing only. Returns a new vtkMRMLInteractionEventData with given type, modifier
-  static vtkObjectBase* CreateTestEventData(unsigned long eventType, int modifier, int repeatCount = 1, const std::string& keySym = "");
+  static vtkObjectBase* CreateTestEventData(unsigned long eventType,
+                                            int modifier,
+                                            int repeatCount = 1,
+                                            const std::string& keySym = "",
+                                            const double worldPosition[3] = nullptr,
+                                            const int displayPosition[2] = nullptr);
 
   /// \returns input event data world position and display positions
   /// Required for Slicer 4.11 Python compatibility

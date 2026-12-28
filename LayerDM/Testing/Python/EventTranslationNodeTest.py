@@ -35,6 +35,22 @@ class EventTranslationNodeTest(ScriptedLoadableModuleTest):
     def test_can_be_created_from_scene(self):
         assert self.tl_node is not None
 
+    def test_event_data_positions_round_trip(self):
+        world_position = [1.5, -2.25, 3.0]
+        display_position = [120, 340]
+
+        event_data = vtkMRMLLayerDMWidgetEventTranslationNode.CreateTestEventData(
+            vtkCommand.MouseMoveEvent, 0, 1, "", world_position, display_position
+        )
+
+        actual_world_position = [0.0] * 3
+        actual_display_position = [0] * 2
+        assert vtkMRMLLayerDMWidgetEventTranslationNode.GetEventPositions(
+            event_data, actual_world_position, actual_display_position
+        )
+        assert actual_world_position == world_position
+        assert actual_display_position == display_position
+
     def test_can_be_saved_and_restored_from_scene(self):
         self.tl_node.SetTranslation(
             vtkMRMLAbstractWidget.WidgetStateOnWidget,
