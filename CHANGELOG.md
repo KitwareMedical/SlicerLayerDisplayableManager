@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v2.0.1 (2026-12-30)
+
+### Bug Fixes
+
+- Preserve singleton widget event translations on scene clear
+  ([`7ad6872`](https://github.com/KitwareMedical/SlicerLayerDisplayableManager/commit/7ad6872b3a2b12d3b02fb11091b02757bcd467f8))
+
+
 ## v2.0.0 (2026-10-23)
 
 ### Bug Fixes
