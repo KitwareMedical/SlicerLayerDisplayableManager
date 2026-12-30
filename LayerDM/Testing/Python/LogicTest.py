@@ -1,4 +1,5 @@
-from slicer import vtkSlicerLayerDMLogic, vtkMRMLLayerDMWidgetEventTranslationNode
+from slicer import vtkMRMLAbstractWidget, vtkSlicerLayerDMLogic, vtkMRMLLayerDMWidgetEventTranslationNode
+from vtk import vtkCommand, vtkEvent
 
 from LayerDMTestSupport import ScriptedLoadableModuleTest, create_test_scene
 
@@ -34,3 +35,25 @@ class LogicTest(ScriptedLoadableModuleTest):
         tl_node = vtkSlicerLayerDMLogic.CreateWidgetEventTranslationSingleton(self.scene, "MyTLNodeSingleton")
         vtkSlicerLayerDMLogic.SetWidgetEventTranslationNode(node, tl_node)
         assert vtkSlicerLayerDMLogic.GetWidgetEventTranslationNode(node) == tl_node
+
+    def test_singleton_tl_node_preserves_translations_on_scene_clear(self):
+        singleton_id = "MyTLNodeSingleton"
+        tl_node = vtkSlicerLayerDMLogic.CreateWidgetEventTranslationSingleton(self.scene, singleton_id)
+        tl_node.SetTranslation(
+            vtkMRMLAbstractWidget.WidgetStateOnWidget,
+            vtkCommand.LeftButtonReleaseEvent,
+            vtkMRMLAbstractWidget.WidgetEventPick,
+        )
+
+        self.scene.Clear(0)
+
+        cleared_node = self.scene.GetSingletonNode(singleton_id, "vtkMRMLLayerDMWidgetEventTranslationNode")
+        assert cleared_node is not None
+        assert cleared_node == tl_node
+        assert cleared_node.GetNumberOfTranslations() == 1
+        event_data = vtkMRMLLayerDMWidgetEventTranslationNode.CreateTestEventData(
+            vtkCommand.LeftButtonReleaseEvent, vtkEvent.AnyModifier
+        )
+        assert cleared_node.Translate(vtkMRMLAbstractWidget.WidgetStateOnWidget, event_data) == (
+            vtkMRMLAbstractWidget.WidgetEventPick
+        )
